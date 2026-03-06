@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Special For You</title>
+
+<style>
+body{
+margin:0;
+background:black;
+overflow:hidden;
+font-family:sans-serif;
+}
+
+#countdown{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:120px;
+color:#ff4da6;
+z-index:2;
+}
+
+canvas{
+display:block;
+}
+</style>
+</head>
+
+<body>
+
+<div id="countdown">3</div>
+
+<canvas id="matrix"></canvas>
+
+<script>
+
+let count = 3
+let el = document.getElementById("countdown")
+
+let timer = setInterval(()=>{
+
+count--
+el.innerHTML = count
+
+if(count == 0){
+clearInterval(timer)
+el.style.display="none"
+startMatrix()
+}
+
+},1000)
+
+function startMatrix(){
+
+let canvas = document.getElementById("matrix")
+let ctx = canvas.getContext("2d")
+
+canvas.height = window.innerHeight
+canvas.width = window.innerWidth
+
+let letters = "I LOVE YOU".split("")
+let fontSize = 14
+let columns = canvas.width / fontSize
+
+let drops = []
+
+for(let x=0;x<columns;x++)
+drops[x]=1
+
+function draw(){
+
+ctx.fillStyle="rgba(0,0,0,0.05)"
+ctx.fillRect(0,0,canvas.width,canvas.height)
+
+ctx.fillStyle="#ff4da6"
+ctx.font=fontSize+"px monospace"
+
+for(let i=0;i<drops.length;i++){
+
+let text=letters[Math.floor(Math.random()*letters.length)]
+
+ctx.fillText(text,i*fontSize,drops[i]*fontSize)
+
+if(drops[i]*fontSize>canvas.height && Math.random()>0.975)
+drops[i]=0
+
+drops[i]++
+}
+
+}
+
+setInterval(draw,33)
+
+}
+
+</script>
+
+</body>
+</html>
